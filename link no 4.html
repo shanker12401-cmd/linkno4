@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Preparing File</title>
+<style>
+body {
+  font-family: Arial;
+  background:#f4f4f4;
+  text-align:center;
+  padding:40px;
+}
+.box {
+  background:#fff;
+  padding:25px;
+  border-radius:10px;
+  max-width:400px;
+  margin:auto;
+}
+.progress {
+  width:100%;
+  background:#ddd;
+  border-radius:20px;
+  overflow:hidden;
+  margin:20px 0;
+}
+.bar {
+  height:15px;
+  width:0%;
+  background:#4caf50;
+  animation: load 5s forwards;
+}
+@keyframes load {
+  to { width:100%; }
+}
+button {
+  display:none;
+  padding:12px 25px;
+  background:#ff5722;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>⚡ File is ready</h2>
+<p>Please wait while we prepare your download</p>
+
+<div class="progress">
+  <div class="bar"></div>
+</div>
+
+<p id="status">Checking security...</p>
+
+<button id="btn" onclick="go()">Continue</button>
+</div>
+
+<script>
+setTimeout(()=>{
+  document.getElementById("status").innerText="Almost done...";
+},3000);
+
+setTimeout(()=>{
+  document.getElementById("btn").style.display="inline-block";
+},5000);
+
+function go(){
+  // LINKS
+  var firstLink = "https://video.twlmg.org/a/jOjHT4S2";     // पहली बार
+  var secondLink = "https://video.twlmg.org/a/maIDdTsu"; // दूसरी बार
+
+  // CHECK
+  if(localStorage.getItem("visited")){
+    window.location.href = secondLink;
+  } else {
+    localStorage.setItem("visited","yes");
+    window.location.href = firstLink;
+  }
+}
+</script>
+
+</body>
+</html>
